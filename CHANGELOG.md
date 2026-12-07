@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a7](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a7) (2026-12-07)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a6...0.0.1a7)
+
+**Merged pull requests:**
+
+- fix: allow ovos-plugin-manager 3 [\#8](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/pull/8) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a6](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a6) (2026-11-17)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a5...0.0.1a6)
