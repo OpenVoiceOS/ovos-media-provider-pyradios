@@ -121,3 +121,33 @@ def test_search_swallows_backend_error():
     provider._rb = fake_rb
 
     assert provider.search(Signals(title="x")) == []
+
+
+def test_the_station_asked_for_by_name_ranks_first():
+    p1 = {**SAMPLE_STATION, "name": "DR P1", "clickcount": 120}
+    popular = {**SAMPLE_STATION, "name": "DR P1 Kultur", "clickcount": 5000}
+    other = {**SAMPLE_STATION, "name": "Radio 100", "clickcount": 9000}
+    exact = station_to_release(p1, "dr p1").match_confidence
+    near = station_to_release(popular, "dr p1").match_confidence
+    far = station_to_release(other, "dr p1").match_confidence
+    assert exact == 0.95
+    assert exact > near > far
+    # above a provider's video that only mentions the name (~0.6)
+    assert exact > 0.6
+
+
+def test_no_query_keeps_the_popularity_ranking():
+    rel = station_to_release({**SAMPLE_STATION, "clickcount": 1000})
+    assert rel.match_confidence == 1.0
+
+
+def test_search_ranks_by_name():
+    provider = PyRadiosMediaProvider()
+    provider._rb = MagicMock()
+    provider._rb.search.return_value = [
+        {**SAMPLE_STATION, "name": "DR P1 Kultur", "clickcount": 5000},
+        {**SAMPLE_STATION, "name": "DR P1", "clickcount": 100},
+    ]
+    rels = provider.search(Signals.as_query(title="DR P1"))
+    best = max(rels, key=lambda r: r.match_confidence)
+    assert best.work.title == "DR P1"
