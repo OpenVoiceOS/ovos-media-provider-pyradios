@@ -9,21 +9,21 @@ description = "OVOS MediaProvider plugin for radio-browser/pyradios (replaces ov
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "JarbasAI", email = "jarbasai@mailfence.com" }]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["ovos", "OpenVoiceOS", "OCP", "media", "radio", "pyradios", "MediaProvider"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: Apache Software License",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
     "mediavocab>=1.0.0",
-    "ovos-plugin-manager>=2.7.0a1",
-    "pyradios>=2.0.0",
+    "ovos-plugin-manager>=2.8.0a1",
+    "ovos-utils>=0.2.1",
+    "pyradios>=2.1.1",
     # transitive via pyradios; the 1.0 dev prereleases that prerelease-allowing
     # resolvers pick up break the 0.x API and ship unparseable license metadata
     "httpx<1",
