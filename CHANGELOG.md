@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.0.1a10](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a10) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a9...0.0.1a10)
+
+**Closed issues:**
+
+- The pyradios floor admits versions that cannot be imported, so a search returns nothing [\#14](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/issues/14)
+- The ovos-plugin-manager floor admits a version with no MediaProvider template [\#10](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/issues/10)
+
+**Merged pull requests:**
+
+- fix: raise the dependency floors to releases that work [\#15](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/pull/15) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a9](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a9) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a8...0.0.1a9)
