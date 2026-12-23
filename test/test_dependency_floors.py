@@ -16,6 +16,8 @@ def _declared():
 @pytest.mark.parametrize("name, release", [
     # has no templates.media_provider module
     ("ovos-plugin-manager", "2.7.0a1"),
+    # has no Signals.as_query, which the suite uses
+    ("mediavocab", "1.0.1a1"),
     # imports pkg_resources, which a new environment does not have
     ("pyradios", "2.1.0"),
 ])
