@@ -20,8 +20,10 @@ stream URL.
 """
 import re
 from difflib import SequenceMatcher
+from os.path import dirname, join
 from typing import ClassVar, List, Optional, Set
 
+from ovos_spec_tools.resources import LocaleResources
 from ovos_utils.log import LOG
 
 from mediavocab import MediaType, Release, Signals, Work
@@ -127,11 +129,15 @@ class PyRadiosMediaProvider(MediaProvider):
 
     name: ClassVar[str] = "pyradios"
 
+    # the pipeline ranks a provider that declares no type last
+    SERVED_MEDIA: ClassVar[Set[MediaType]] = {MediaType.RADIO}
+
     def __init__(self, config: Optional[dict] = None):
         super().__init__(config)
         # max results per search, overridable via plugin config
         self.max_results: int = int(self.config.get("max_results", 10))
         self._rb = None
+        self._locale = LocaleResources(join(dirname(__file__), "locale"))
 
     @property
     def rb(self):
@@ -152,11 +158,15 @@ class PyRadiosMediaProvider(MediaProvider):
         Queries by station name; if ``signals`` carry genre/content tags those
         are passed through as a radio-browser ``tag_list`` filter. Each station
         dict is mapped to a :class:`mediavocab.Release` via
-        :func:`station_to_release`. Returns ``[]`` when the request carries
+        :func:`station_to_release`. The name of this service is not a part of
+        the station name: "tsf jazz on pyradios" searches "tsf jazz". Returns
+        ``[]`` when the request is for another media type, when it carries
         neither a title nor genres, or when the radio-browser API is
         unreachable.
         """
-        query = (signals.title or "").strip()
+        if signals.medium not in (None, MediaType.GENERIC, MediaType.RADIO):
+            return []
+        query = " ".join(self._locale.remove_voc(signals.title or "", "pyradios", lang).split())
         tags = [str(g).strip() for g in (signals.content_genres or []) if str(g).strip()]
         if not query and not tags:
             return []
