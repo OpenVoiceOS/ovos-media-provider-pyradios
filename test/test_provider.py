@@ -1,7 +1,7 @@
 """Tests for the pyradios MediaProvider plugin (network-free)."""
 from unittest.mock import MagicMock
 
-from mediavocab import MediaType, Release, Signals, Work
+from mediavocab import MediaType, Release, Signals, StreamMode, Work
 
 from ovos_media_provider_pyradios import (
     PyRadiosMediaProvider,
@@ -41,6 +41,7 @@ def test_station_to_release_builds_valid_release():
     assert rel.image == "http://example/bbc1.png"
     assert rel.codec == "MP3"
     assert rel.bitrate == "128"
+    assert rel.stream_mode == StreamMode.CONTINUOUS
     assert rel.external_ids["radio_browser_uuid"] == "abc-123"
     assert 0.0 <= rel.match_confidence <= 1.0
 
