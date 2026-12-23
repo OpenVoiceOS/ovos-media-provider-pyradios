@@ -18,6 +18,8 @@ axiom 8 as a :class:`mediavocab.Work` with ``MediaType.RADIO`` plus a single
 ``StreamMode.CONTINUOUS`` :class:`mediavocab.Release` pointing at the resolved
 stream URL.
 """
+import re
+from difflib import SequenceMatcher
 from typing import ClassVar, List, Optional, Set
 
 from ovos_utils.log import LOG
@@ -28,14 +30,15 @@ from ovos_plugin_manager.templates.media_provider import MediaProvider
 from ovos_media_provider_pyradios.version import __version__  # noqa: F401
 
 
-def station_to_release(station: dict) -> Optional[Release]:
+def station_to_release(station: dict, query: str = "") -> Optional[Release]:
     """Build a :class:`mediavocab.Release` from a radio-browser station dict.
 
     radio-browser stations expose (among others) the keys ``name``,
     ``url_resolved``/``url``, ``favicon``, ``tags`` (comma-separated string),
     ``codec``, ``bitrate``, ``language``, ``countrycode``, ``stationuuid`` and
     a ``0.0``–``1.0``-ish vote/click signal. Returns ``None`` for a station
-    with neither a name nor a playable URL.
+    with neither a name nor a playable URL. ``query`` is the station name
+    asked for: how well the name matches it counts in the confidence.
     """
     name = (station.get("name") or "").strip()
     uri = (station.get("url_resolved") or station.get("url") or "").strip()
@@ -83,21 +86,37 @@ def station_to_release(station: dict) -> Optional[Release]:
         codec=(station.get("codec") or "").strip(),
         bitrate=bitrate,
         platform="radio-browser",
-        match_confidence=_station_confidence(station),
+        match_confidence=_station_confidence(station, query),
         external_ids=dict(external_ids),
     )
 
 
-def _station_confidence(station: dict) -> float:
-    """Derive a coarse ``0.0``–``1.0`` ranking signal from a station's
-    radio-browser popularity. Uses ``clickcount`` (saturating) so more popular
-    stations float to the top across a multi-provider search."""
+def _norm(text: str) -> str:
+    return " ".join(re.sub(r"[^\w\s]", " ", (text or "").lower()).split())
+
+
+def _station_confidence(station: dict, query: str = "") -> float:
+    """A ``0.0``–``1.0`` ranking signal. Without a query: the station's
+    radio-browser popularity (``clickcount``, saturating), so more popular
+    stations float to the top across a multi-provider search. With one, how
+    well the name matches it counts most - "play DR P1" is the station called
+    DR P1, not a popular one with a similar name, and it should rank above
+    another provider's video or podcast that merely mentions it."""
     try:
         clicks = int(station.get("clickcount") or 0)
     except (TypeError, ValueError):
         clicks = 0
-    # saturate: 0 clicks -> 0.5 baseline, ~1000+ clicks -> ~1.0
-    return round(min(1.0, 0.5 + clicks / 2000.0), 3)
+    if not _norm(query):
+        # saturate: 0 clicks -> 0.5 baseline, ~1000+ clicks -> ~1.0
+        return round(min(1.0, 0.5 + clicks / 2000.0), 3)
+    name, wanted = _norm(station.get("name") or ""), _norm(query)
+    if name == wanted:
+        return 0.95
+    likeness = SequenceMatcher(None, name, wanted).ratio()
+    if wanted in name.split() or name.startswith(wanted + " "):
+        likeness = max(likeness, 0.8)
+    popularity = min(1.0, clicks / 2000.0)
+    return round(min(0.9, 0.3 + 0.5 * likeness + 0.1 * popularity), 3)
 
 
 class PyRadiosMediaProvider(MediaProvider):
@@ -162,7 +181,7 @@ class PyRadiosMediaProvider(MediaProvider):
 
         for station in stations:
             try:
-                rel = station_to_release(station)
+                rel = station_to_release(station, query)
                 if rel is not None:
                     releases.append(rel)
             except Exception:
