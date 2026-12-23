@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a11](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a11) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a10...0.0.1a11)
+
+**Merged pull requests:**
+
+- feat: search "tsf jazz on pyradios" as "tsf jazz" [\#16](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/pull/16) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a10](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a10) (2026-12-23)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a9...0.0.1a10)
