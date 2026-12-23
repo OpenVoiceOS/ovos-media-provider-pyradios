@@ -27,6 +27,7 @@ dependencies = [
     # transitive via pyradios; the 1.0 dev prereleases that prerelease-allowing
     # resolvers pick up break the 0.x API and ship unparseable license metadata
     "httpx<1",
+    "ovos-spec-tools>=0.4.0a1",
 ]
 
 [project.optional-dependencies]
@@ -41,6 +42,9 @@ pyradios = "ovos_media_provider_pyradios:PyRadiosMediaProvider"
 
 [tool.setuptools]
 packages = ["ovos_media_provider_pyradios"]
+
+[tool.setuptools.package-data]
+ovos_media_provider_pyradios = ["locale/*/*.voc"]
 
 [tool.setuptools.dynamic]
 version = { attr = "ovos_media_provider_pyradios.version.__version__" }

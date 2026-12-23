@@ -37,15 +37,16 @@ for release in releases:
     print(release.work.title, release.uri)
 ```
 
-`search()` queries radio-browser by station name. If `signals` carries genre
+`search()` queries radio-browser by station name. The name of the service is not a
+part of it: "TSF Jazz on pyradios" searches "TSF Jazz". The words are in `locale/`. If `signals` carries genre
 or content tags, the plugin passes them through as a radio-browser
 `tag_list` filter. It returns an empty list when the request carries neither
 a title nor genres, or when the radio-browser API is unreachable.
 
 ## Routing
 
-There is no declarative routing table. OCP calls every installed provider's `search()`
-method for each query; a provider that cannot serve the query (no title or genre tags in
+`SERVED_MEDIA` declares `RADIO`, so OCP asks this provider only for radio, and for
+requests with no media type. A provider that cannot serve the query (no title or genre tags in
 the request, no matching stations, an unreachable radio-browser API) just returns an
 empty list.
 
