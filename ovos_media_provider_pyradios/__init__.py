@@ -26,7 +26,7 @@ from typing import ClassVar, List, Optional, Set
 from ovos_spec_tools.resources import LocaleResources
 from ovos_utils.log import LOG
 
-from mediavocab import MediaType, Release, Signals, Work
+from mediavocab import MediaType, Release, Signals, StreamMode, Work
 from ovos_plugin_manager.templates.media_provider import MediaProvider
 
 from ovos_media_provider_pyradios.version import __version__  # noqa: F401
@@ -88,6 +88,7 @@ def station_to_release(station: dict, query: str = "") -> Optional[Release]:
         codec=(station.get("codec") or "").strip(),
         bitrate=bitrate,
         platform="radio-browser",
+        stream_mode=StreamMode.CONTINUOUS,
         match_confidence=_station_confidence(station, query),
         external_ids=dict(external_ids),
     )
