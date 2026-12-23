@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.0.1a9](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a9) (2026-12-23)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a8...0.0.1a9)
+
+**Merged pull requests:**
+
+- fix: the station asked for by name ranks first [\#13](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/pull/13) ([andlo](https://github.com/andlo))
+- ci: publish the alpha when a fork pull request is merged [\#12](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/pull/12) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a8](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a8) (2026-12-07)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a7...0.0.1a8)
