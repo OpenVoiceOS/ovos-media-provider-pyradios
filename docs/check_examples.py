@@ -76,11 +76,47 @@ keys = {n.args[0].value for name in ("station_to_release", "_station_confidence"
         if isinstance(n, ast.Call) and ast.unparse(n.func) == "station.get"}
 check("station keys", sorted(r[0] for r in table(search, "radio-browser key")), sorted(keys))
 
+# the Work and Release fields that each station key fills, through the local names
+origin, fields = {}, {}
+
+
+def station_keys(node):
+    found = set()
+    for n in ast.walk(node):
+        if isinstance(n, ast.Call) and ast.unparse(n.func) == "station.get":
+            found.add(n.args[0].value)
+        elif isinstance(n, ast.Name):
+            found |= origin.get(n.id, set())
+    return found
+
+
+convert = list(ast.walk(FUNCS["station_to_release"]))
+assigns = [n for n in convert if isinstance(n, ast.Assign) and isinstance(n.targets[0], ast.Name)]
+for node in sorted(assigns, key=lambda n: n.lineno):
+    if ast.unparse(node.targets[0]) != "work":
+        origin.setdefault(node.targets[0].id, set()).update(station_keys(node.value))
+for node in convert:
+    if isinstance(node, ast.Call) and ast.unparse(node.func) in ("Work", "Release"):
+        for kw in node.keywords:
+            for key in station_keys(kw.value):
+                fields.setdefault(key, set()).add(("work." if ast.unparse(node.func) == "Work" else "") + kw.arg)
+
+# these two keys do not reach a field through a local name
+(uuid,) = [n for n in convert if isinstance(n, ast.Assign) and ast.unparse(n.targets[0]).startswith("external_ids[")]
+fields["stationuuid"] = {ast.unparse(uuid.targets[0]).replace("'", '"')}
+if any(isinstance(n, ast.Call) and ast.unparse(n.func) == "_station_confidence" for n in convert):
+    fields["clickcount"] = {"match_confidence"}
+
+every_field = set().union(*fields.values())
+for key, result in table(search, "radio-browser key"):
+    named = set(re.findall(r'external_ids\["\w+"\]|[\w.]*\w', result)) & every_field
+    check(f"station key {key} fills {sorted(named)}", bool(named) and named <= fields.get(key, set()), True)
+
 # ranking formulas
 body = list(ast.walk(FUNCS["_station_confidence"]))
-returns = [n.value for n in body if isinstance(n, ast.Return)]
-formulas = {ast.unparse(v.args[0] if isinstance(v, ast.Call) else v) for v in returns}
-check("ranking formulas", sorted(r[1] for r in table(search, "Case")), sorted(formulas))
+returns = sorted((n for n in body if isinstance(n, ast.Return)), key=lambda n: n.lineno)
+formulas = [ast.unparse(n.value.args[0] if isinstance(n.value, ast.Call) else n.value) for n in returns]
+check("ranking formulas", [r[1] for r in table(search, "Case")], formulas)
 for node in body:
     if isinstance(node, ast.Assign) and ast.unparse(node.targets[0]) in ("likeness", "popularity"):
         value = ast.unparse(node.value)
@@ -93,8 +129,12 @@ vocs = {d.name: set().union(*map(expand, (d / "pyradios.voc").read_text(encoding
         for d in (PKG / "locale").iterdir()}
 rows = table(languages, "Language")
 check("languages with a directory", sorted(r[0] for r in rows if r[0] == r[1]), sorted(vocs))
+primary = {d.split("-")[0] for d in vocs}
 for lang, used, title in rows:
-    if used != "none":
+    if used == "none":
+        check(f"no file for {lang}", lang.split("-")[0] in primary, False)
+    else:
+        check(f"same language {lang} and {used}", used.split("-")[0], lang.split("-")[0])
         check(f"title example {lang}", title.removeprefix("tsf jazz ") in vocs[used], True)
 extra = {lang: sorted(p for p in phrases if p and not re.search("pyradio|pi ràdio", p, re.I))
          for lang, phrases in vocs.items()}
@@ -104,6 +144,11 @@ check("phrases without the service name",
 
 # signatures and the offline example
 python = page("docs/python.md")
+declared = {n.target.id: ast.unparse(n.value) for n in ast.walk(TREE)
+            if isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name) and n.value}
+attributes = dict(table(python, "Attribute"))
+check("python.md name", attributes["name"], ast.literal_eval(declared["name"]))
+check("python.md SERVED_MEDIA", attributes["SERVED_MEDIA"], declared["SERVED_MEDIA"])
 for name in ("search", "station_to_release"):
     check(f"signature of {name}", "".join(signature(FUNCS[name]).split()) in "".join(python.split()), True)
 tests = ast.parse((ROOT / "test/test_service_name.py").read_text(encoding="utf-8"))

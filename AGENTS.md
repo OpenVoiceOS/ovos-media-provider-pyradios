@@ -45,7 +45,7 @@ Run it after a change of the code, the locale files or the pages.
 
 - `SERVED_MEDIA` is `{MediaType.RADIO}`, and a music request gets no result.
 - The service name is not part of the searched station name.
-- A title that holds only the service name starts no search.
+- A title that holds only the service name, in a request without genres, starts no search.
 - A station with the asked name has the confidence 0.95 and ranks first.
 - A station without a name or a URL is skipped, and a backend error gives an empty list.
 - The dependency floors exclude releases of `ovos-plugin-manager`, `mediavocab` and `pyradios`
@@ -55,4 +55,6 @@ Run it after a change of the code, the locale files or the pages.
 ## Release
 
 `.github/workflows/release_workflow.yml` publishes an alpha to PyPI when a pull request is
-merged into `dev`.
+merged into `dev`. A pull request that changes only documentation makes no alpha.
+Documentation is the README, a Markdown page or an image in `docs/`, and a root `.md` file that
+is not a changelog, a license or a notice. A `.py` file in `docs/` is not documentation.

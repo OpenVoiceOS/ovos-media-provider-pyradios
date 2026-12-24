@@ -13,8 +13,8 @@ plugin removes from the title before it searches.
 
 The `lang` argument of `search()` selects the file `locale/<lang>/pyradios.voc`. When a language
 has no directory of its own, `ovos-spec-tools` selects a near language that has one, such as
-another region of the same language. The plugin removes whole words and ignores letter case. A title that holds only the service name
-starts no search.
+another region of the same language. The plugin removes whole words and ignores letter case.
+A title that holds only the service name starts no search, unless the request has genres.
 
 In each row of this table with a file, the plugin searches for "tsf jazz".
 
