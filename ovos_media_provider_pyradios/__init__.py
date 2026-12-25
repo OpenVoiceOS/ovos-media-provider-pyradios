@@ -66,7 +66,7 @@ def station_to_release(station: dict, query: str = "") -> Optional[Release]:
         title=name,
         media_type=MediaType.RADIO,
         language=language,
-        broadcaster_country=country,
+        country=country,
         content_genres=tags,
         external_ids=dict(external_ids),
     )
