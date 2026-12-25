@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a15](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a15) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a14...0.0.1a15)
+
+**Merged pull requests:**
+
+- test: read the one country field [\#20](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/pull/20) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a14](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a14) (2026-12-25)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a13...0.0.1a14)
