@@ -1,6 +1,7 @@
 """Tests for the pyradios MediaProvider plugin (network-free)."""
 from unittest.mock import MagicMock
 
+import pytest
 from mediavocab import MediaType, Release, Signals, StreamMode, Work
 
 from ovos_media_provider_pyradios import (
@@ -152,3 +153,16 @@ def test_search_ranks_by_name():
     rels = provider.search(Signals.as_query(title="DR P1"))
     best = max(rels, key=lambda r: r.match_confidence)
     assert best.work.title == "DR P1"
+
+
+@pytest.mark.parametrize("country", ["GB", ""])
+def test_the_work_has_the_country_of_the_broadcaster(country):
+    from mediavocab.text.compare import work_hash
+
+    work = station_to_release(dict(SAMPLE_STATION, countrycode=country)).work
+    slots = {"production_country", "publication_country", "broadcaster_country"}
+    expected = Work(**work.model_dump(exclude=slots), broadcaster_country=country)
+
+    assert work == expected
+    assert work.model_dump() == expected.model_dump()
+    assert work_hash(work) == work_hash(expected)
