@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.1a13](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a13) (2026-12-25)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a12...0.0.1a13)
+
+**Merged pull requests:**
+
+- docs: rewrite the README and add a docs folder [\#18](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/pull/18) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.1a12](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/tree/0.0.1a12) (2026-12-24)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-media-provider-pyradios/compare/0.0.1a11...0.0.1a12)
