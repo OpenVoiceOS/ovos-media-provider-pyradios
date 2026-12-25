@@ -53,7 +53,7 @@ def test_station_to_release_without_language_codec_or_bitrate():
     rel = station_to_release(station)
     assert isinstance(rel, Release)
     assert rel.work.language == ""
-    assert rel.work.broadcaster_country == ""
+    assert rel.work.country == ""
     assert rel.codec == ""
     assert rel.bitrate == ""
 

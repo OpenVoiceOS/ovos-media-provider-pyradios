@@ -68,7 +68,7 @@ stream mode `CONTINUOUS` and the platform `radio-browser`.
 | `url` | `uri`, when `url_resolved` is empty. A station without a URL is skipped. |
 | `tags` | `work.content_genres`, in lower case |
 | `language` | `work.language`, as the station gives it, for example `english` |
-| `countrycode` | `work.broadcaster_country` |
+| `countrycode` | `work.country` |
 | `stationuuid` | `external_ids["radio_browser_uuid"]` of the work and the release |
 | `favicon` | `image` |
 | `codec` | `codec` |
