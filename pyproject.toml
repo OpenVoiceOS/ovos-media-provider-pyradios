@@ -20,7 +20,7 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
-    "mediavocab>=1.1.0a1",
+    "mediavocab>=3.4.0a1",
     "ovos-plugin-manager>=2.8.0a1",
     "ovos-utils>=0.2.1",
     "pyradios>=2.1.1",
