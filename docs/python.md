@@ -22,8 +22,8 @@ for release in provider.search(Signals(content_genres=["jazz", "blues"])):
     print(release.work.title, release.uri)
 ```
 
-The plugin sends `tag_list="jazz,blues"` to radio-browser. The output depends on the station
-directory.
+The plugin calls the `pyradios` client with `tag_list="jazz,blues"`. The output depends on the
+station directory.
 
 ## The provider class
 

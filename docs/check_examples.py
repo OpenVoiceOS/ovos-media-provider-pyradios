@@ -64,7 +64,7 @@ for node in ast.walk(FUNCS["search"]):
     elif isinstance(node, ast.Assign) and ast.unparse(node.targets[0]).startswith("kwargs["):
         params[node.targets[0].slice.value] = None
 search = page("docs/search.md")
-documented = {r[0]: r[1] for r in table(search, "radio-browser parameter")}
+documented = {r[0]: r[1] for r in table(search, "`pyradios` parameter")}
 check("query parameter names", sorted(documented), sorted(params))
 for key, value in params.items():
     if value is not None:

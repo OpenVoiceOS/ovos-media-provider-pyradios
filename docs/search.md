@@ -33,7 +33,7 @@ flowchart TD
 `search()` reads three fields of `Signals`: `medium`, `title` and `content_genres`. The title is
 the station name. The genres become a tag filter.
 
-| radio-browser parameter | Value |
+| `pyradios` parameter | Value |
 |---|---|
 | `limit` | `max_results` |
 | `hidebroken` | `True` |
