@@ -89,7 +89,8 @@ that station.
 | The station name is equal to the title | `0.95` |
 | Each other station name | `min(0.9, 0.3 + 0.5 * likeness + 0.1 * popularity)` |
 
-The comparison ignores letter case and punctuation.
+Before the comparison, the plugin changes both names to lower case and replaces punctuation,
+except `_`, with spaces. Thus "TSF-Jazz" is equal to "tsf jazz", but "T.S.F. Jazz" is not.
 
 - `likeness` is the `difflib.SequenceMatcher` ratio of the station name and the title.
 - The plugin applies `max(likeness, 0.8)` when the title is one word of the station name. It
