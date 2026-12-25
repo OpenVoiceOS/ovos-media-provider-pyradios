@@ -98,7 +98,8 @@ except `_`, with spaces. Thus "TSF-Jazz" is equal to "tsf jazz", but "T.S.F. Jaz
 - `popularity` is `min(1.0, clicks / 2000.0)`.
 
 The OCP pipeline multiplies the confidence by 100. It drops a result below its `min_score`
-setting, which is 50 by default.
+setting. The default `mycroft.conf` of `ovos-config` sets it to 40. Without this setting, the
+pipeline uses 50.
 
 The media type `RADIO` also covers news requests in the OCP pipeline. Thus the pipeline can ask
 this provider for a news station by name.
